@@ -819,3 +819,6 @@ a.page-numbers:hover { background: var(--bapo-lav); }
 .bapo-section-block > .wp-block-heading + div { margin-top: 1.25rem !important; }
 .bapo-section-block > .bapo-grid + .wp-block-heading,
 .bapo-section-block > div + .wp-block-heading { margin-top: clamp(2.5rem, 5vw, 4rem) !important; }
+
+/* Карти със снимка отгоре: вътрешно отстояние на текста (по-силно от общото правило за карти) */
+.bapo-cards:not(.bapo-cards--plain) .is-style-card > :not(.wp-block-image) { margin-inline: clamp(1.25rem, 2.5vw, 1.75rem) !important; }
