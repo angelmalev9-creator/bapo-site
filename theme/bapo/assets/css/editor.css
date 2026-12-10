@@ -1,0 +1,9 @@
+/* Само за редактора: по-близко до фронтенда, без JS-зависимите ефекти. */
+.editor-styles-wrapper {
+	background: #FCFAF7;
+	font-family: Inter, system-ui, sans-serif;
+}
+.editor-styles-wrapper .bapo-reveal { opacity: 1 !important; transform: none !important; }
+.editor-styles-wrapper .bapo-hero__badge { position: relative; left: auto; bottom: auto; margin-top: 1rem !important; }
+.editor-styles-wrapper .bapo-postcard__title a::after,
+.editor-styles-wrapper .bapo-member-card__name a::after { display: none; }

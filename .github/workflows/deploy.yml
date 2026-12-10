@@ -1,0 +1,67 @@
+# Качва темата и плъгина на сървъра по SSH.
+#   push в `staging` → staging.bapo.bg
+#   push в `main`    → bapo.bg (environment "production" — може да изисква одобрение)
+name: Деплой
+
+on:
+  push:
+    branches: [main, staging]
+    paths:
+      - 'theme/**'
+      - 'plugins/**'
+      - 'mu-plugins/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Къде да се качи'
+        type: choice
+        options: [staging, production]
+        default: staging
+
+concurrency:
+  group: deploy-${{ github.event_name == 'workflow_dispatch' && inputs.target || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event_name == 'workflow_dispatch' && inputs.target || (github.ref_name == 'main' && 'production' || 'staging') }}
+    env:
+      TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.target || (github.ref_name == 'main' && 'production' || 'staging') }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Проверка на PHP синтаксиса
+        run: find theme plugins mu-plugins -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: SSH ключ
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SSH_KNOWN_HOSTS" ]; then printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts; else ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null; fi
+
+      - name: Качване (rsync)
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          WP_PATH: ${{ env.TARGET == 'production' && vars.LIVE_PATH || vars.STAGING_PATH }}
+        run: |
+          set -euo pipefail
+          test -n "$WP_PATH" || { echo "Липсва променливата LIVE_PATH / STAGING_PATH"; exit 1; }
+          RSH="ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o BatchMode=yes"
+          DEST="$SSH_USER@$SSH_HOST:$WP_PATH/wp-content"
+          $RSH "$SSH_USER@$SSH_HOST" "test -f '$WP_PATH/wp-config.php'" || { echo "Няма WordPress в $WP_PATH"; exit 1; }
+          rsync -rlz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r -e "$RSH" theme/bapo/ "$DEST/themes/bapo/"
+          rsync -rlz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r -e "$RSH" plugins/bapo-core/ "$DEST/plugins/bapo-core/"
+          if [ "$TARGET" = "staging" ]; then
+            $RSH "$SSH_USER@$SSH_HOST" "mkdir -p '$WP_PATH/wp-content/mu-plugins'"
+            rsync -rlz --chmod=Fu=rw,Fgo=r -e "$RSH" mu-plugins/bapo-staging-guard.php "$DEST/mu-plugins/"
+          fi
+          echo "Качено в $TARGET ($WP_PATH) — commit ${GITHUB_SHA::7}"

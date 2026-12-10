@@ -1,0 +1,17 @@
+/*
+Theme Name: БАПО
+Theme URI: https://bapo.bg/
+Author: WebVision
+Author URI: https://www.webvision-bg.com/
+Description: Кодирана тема за Българска асоциация по психоонкология. Без Elementor — съдържанието се редактира в блоковия редактор с готови BAPO секции (патърни). Дизайн система: design-system/bapo/MASTER.md.
+Version: 1.0.0
+Requires at least: 6.5
+Requires PHP: 7.4
+Tested up to: 7.2
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bapo
+Tags: custom-colors, custom-menu, editor-style, featured-images, block-patterns, wide-blocks
+*/
+
+/* Стиловете са в assets/css/main.css (зареждат се от functions.php). */

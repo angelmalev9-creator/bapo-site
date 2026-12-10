@@ -1,0 +1,37 @@
+# Прави (или опреснява) staging копие на живия сайт на същия сървър.
+# Живият сайт само се ЧЕТЕ: копират се файловете и таблиците в базата с нов префикс.
+name: Staging — копие от живия сайт
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Напишете STAGING, за да презапишете staging копието'
+        required: true
+
+jobs:
+  provision:
+    if: inputs.confirm == 'STAGING'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: SSH ключ
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SSH_KNOWN_HOSTS" ]; then printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts; else ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null; fi
+      - name: Копиране live → staging
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" \
+            "LIVE_PATH='${{ vars.LIVE_PATH }}' STAGING_PATH='${{ vars.STAGING_PATH }}' LIVE_URL='${{ vars.LIVE_URL || 'https://bapo.bg' }}' STAGING_URL='${{ vars.STAGING_URL || 'https://staging.bapo.bg' }}' STAGING_PREFIX='${{ vars.STAGING_TABLE_PREFIX || 'stg_' }}' bash -s" \
+            < scripts/remote/provision-staging.sh

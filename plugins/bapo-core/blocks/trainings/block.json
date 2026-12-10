@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bapo/trainings",
+	"title": "БАПО: Обучения",
+	"category": "bapo",
+	"icon": "welcome-learn-more",
+	"description": "Списък с обучения. Предстоящите и миналите се разделят автоматично според датите.",
+	"keywords": [ "обучения", "курс", "програма", "training" ],
+	"textdomain": "bapo-core",
+	"attributes": {
+		"show": { "type": "string", "default": "upcoming", "enum": [ "upcoming", "past", "all" ] },
+		"count": { "type": "number", "default": -1 },
+		"variant": { "type": "string", "default": "" },
+		"emptyText": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ], "spacing": { "margin": true } },
+	"editorScript": "bapo-core-blocks",
+	"render": "file:./render.php"
+}

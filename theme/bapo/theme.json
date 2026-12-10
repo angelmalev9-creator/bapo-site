@@ -1,0 +1,185 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1200px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"custom": true,
+			"customGradient": false,
+			"palette": [
+				{ "slug": "plum", "name": "Plum (основен)", "color": "#4A2C68" },
+				{ "slug": "plum-600", "name": "Plum светъл", "color": "#5E3A82" },
+				{ "slug": "plum-900", "name": "Plum тъмен", "color": "#2A1840" },
+				{ "slug": "lilac", "name": "Лилав акцент", "color": "#9D7ABC" },
+				{ "slug": "lav", "name": "Лавандула", "color": "#F5F0FA" },
+				{ "slug": "lav-2", "name": "Лавандула 2", "color": "#ECE3F5" },
+				{ "slug": "cream", "name": "Крем", "color": "#FCFAF7" },
+				{ "slug": "blush", "name": "Blush", "color": "#F8E9E3" },
+				{ "slug": "rose", "name": "Роза", "color": "#B5695C" },
+				{ "slug": "ink", "name": "Текст", "color": "#231C2C" },
+				{ "slug": "muted", "name": "Вторичен текст", "color": "#5F5769" },
+				{ "slug": "white", "name": "Бяло", "color": "#FFFFFF" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"customFontSize": true,
+			"lineHeight": true,
+			"letterSpacing": true,
+			"fontFamilies": [
+				{
+					"slug": "serif",
+					"name": "Lora",
+					"fontFamily": "Lora, Georgia, 'Times New Roman', serif",
+					"fontFace": [
+						{
+							"fontFamily": "Lora",
+							"fontWeight": "400 700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/Lora-Variable.woff2" ]
+						}
+					]
+				},
+				{
+					"slug": "sans",
+					"name": "Inter",
+					"fontFamily": "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontWeight": "100 900",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/InterVariable.woff2" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "x-small", "name": "Много малък", "size": "0.8125rem", "fluid": false },
+				{ "slug": "small", "name": "Малък", "size": "0.9375rem", "fluid": false },
+				{ "slug": "medium", "name": "Нормален", "size": "1.0625rem", "fluid": false },
+				{ "slug": "large", "name": "Голям", "size": "1.25rem", "fluid": { "min": "1.125rem", "max": "1.25rem" } },
+				{ "slug": "x-large", "name": "Заглавие 3", "size": "1.5rem", "fluid": { "min": "1.3rem", "max": "1.5rem" } },
+				{ "slug": "xx-large", "name": "Заглавие 2", "size": "2.6rem", "fluid": { "min": "1.9rem", "max": "2.6rem" } },
+				{ "slug": "huge", "name": "Заглавие 1", "size": "3.6rem", "fluid": { "min": "2.3rem", "max": "3.6rem" } }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "em", "%", "vw", "vh" ],
+			"defaultSpacingSizes": false,
+			"spacingSizes": [
+				{ "slug": "10", "name": "4px", "size": "0.25rem" },
+				{ "slug": "20", "name": "8px", "size": "0.5rem" },
+				{ "slug": "30", "name": "16px", "size": "1rem" },
+				{ "slug": "40", "name": "24px", "size": "1.5rem" },
+				{ "slug": "50", "name": "32px", "size": "clamp(1.5rem, 3vw, 2rem)" },
+				{ "slug": "60", "name": "48px", "size": "clamp(2rem, 5vw, 3rem)" },
+				{ "slug": "70", "name": "64px", "size": "clamp(2.5rem, 6vw, 4rem)" },
+				{ "slug": "80", "name": "96px", "size": "clamp(3.5rem, 8vw, 6rem)" },
+				{ "slug": "90", "name": "112px", "size": "clamp(4rem, 9vw, 7rem)" }
+			]
+		},
+		"border": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		},
+		"shadow": {
+			"defaultPresets": false,
+			"presets": [
+				{ "slug": "soft", "name": "Мека", "shadow": "0 1px 2px rgba(42,24,64,.05), 0 22px 44px -20px rgba(42,24,64,.28)" },
+				{ "slug": "lifted", "name": "Повдигната", "shadow": "0 2px 4px rgba(42,24,64,.06), 0 30px 60px -24px rgba(42,24,64,.35)" }
+			]
+		},
+		"blocks": {
+			"core/button": {
+				"border": { "radius": true }
+			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--cream)",
+			"text": "var(--wp--preset--color--ink)"
+		},
+		"spacing": {
+			"padding": {
+				"left": "clamp(1.25rem, 4vw, 2.5rem)",
+				"right": "clamp(1.25rem, 4vw, 2.5rem)"
+			},
+			"blockGap": "1.5rem"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--sans)",
+			"fontSize": "var(--wp--preset--font-size--medium)",
+			"lineHeight": "1.65"
+		},
+		"elements": {
+			"heading": {
+				"color": { "text": "var(--wp--preset--color--plum-900)" },
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--serif)",
+					"fontWeight": "600",
+					"lineHeight": "1.15",
+					"letterSpacing": "-0.01em"
+				}
+			},
+			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--huge)", "lineHeight": "1.08", "letterSpacing": "-0.015em" } },
+			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--xx-large)" } },
+			"h3": { "typography": { "fontSize": "var(--wp--preset--font-size--x-large)", "lineHeight": "1.25" } },
+			"h4": { "typography": { "fontSize": "var(--wp--preset--font-size--large)", "lineHeight": "1.3" } },
+			"h5": { "typography": { "fontSize": "var(--wp--preset--font-size--medium)", "fontFamily": "var(--wp--preset--font-family--sans)", "fontWeight": "600" } },
+			"h6": { "typography": { "fontSize": "var(--wp--preset--font-size--small)", "fontFamily": "var(--wp--preset--font-family--sans)", "fontWeight": "600", "textTransform": "uppercase", "letterSpacing": "0.12em" } },
+			"link": {
+				"color": { "text": "var(--wp--preset--color--plum)" },
+				"typography": { "textDecoration": "underline" },
+				":hover": { "color": { "text": "var(--wp--preset--color--plum-600)" } }
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--plum)",
+					"text": "var(--wp--preset--color--white)"
+				},
+				"border": { "radius": "999px", "width": "2px", "style": "solid", "color": "var(--wp--preset--color--plum)" },
+				"spacing": { "padding": { "top": "0.8rem", "bottom": "0.8rem", "left": "1.5rem", "right": "1.5rem" } },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--sans)", "fontSize": "var(--wp--preset--font-size--small)", "fontWeight": "600", "lineHeight": "1.2", "textDecoration": "none" },
+				":hover": {
+					"color": { "background": "var(--wp--preset--color--plum-600)", "text": "var(--wp--preset--color--white)" },
+					"border": { "color": "var(--wp--preset--color--plum-600)" }
+				}
+			},
+			"caption": {
+				"color": { "text": "var(--wp--preset--color--muted)" },
+				"typography": { "fontSize": "var(--wp--preset--font-size--x-small)" }
+			}
+		},
+		"blocks": {
+			"core/image": {
+				"border": { "radius": "20px" }
+			},
+			"core/quote": {
+				"border": { "left": { "color": "var(--wp--preset--color--lilac)", "width": "3px", "style": "solid" } },
+				"spacing": { "padding": { "left": "1.5rem" } },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--serif)", "fontSize": "var(--wp--preset--font-size--large)", "fontStyle": "italic" }
+			},
+			"core/separator": {
+				"color": { "text": "var(--wp--preset--color--lav-2)" }
+			},
+			"core/table": {
+				"typography": { "fontSize": "var(--wp--preset--font-size--small)" }
+			}
+		}
+	}
+}

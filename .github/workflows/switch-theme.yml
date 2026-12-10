@@ -1,0 +1,48 @@
+# Превключване към новата тема (или връщане към старата) на staging или на живия сайт.
+#  switch:   активира „БАПО Core“ и темата „БАПО“, прави настройката и мигрира страниците,
+#            изключва Elementor и добавките му (JetEngine остава — държи типовете съдържание).
+#  rollback: връща старата тема, старото съдържание на страниците и Elementor.
+name: Смяна на темата
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [staging, production]
+        default: staging
+      action:
+        type: choice
+        options: [switch, rollback]
+        default: switch
+      confirm:
+        description: 'Напишете името на средата (staging / production) за потвърждение'
+        required: true
+
+jobs:
+  run:
+    if: inputs.confirm == inputs.target
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: SSH ключ
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SSH_KNOWN_HOSTS" ]; then printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts; else ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null; fi
+      - name: ${{ inputs.action }} на ${{ inputs.target }}
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          WP_PATH: ${{ inputs.target == 'production' && vars.LIVE_PATH || vars.STAGING_PATH }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" \
+            "WP_PATH='$WP_PATH' ACTION='${{ inputs.action }}' OLD_THEME='${{ vars.OLD_THEME || 'BDG WP Theme' }}' bash -s" \
+            < scripts/remote/switch-theme.sh

@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bapo/members",
+	"title": "БАПО: Членове",
+	"category": "bapo",
+	"icon": "groups",
+	"description": "Мрежа с членовете на асоциацията или с Управителния съвет. Данните идват от „Членове“ в админа.",
+	"keywords": [ "членове", "управителен съвет", "екип" ],
+	"textdomain": "bapo-core",
+	"attributes": {
+		"group": { "type": "string", "default": "all", "enum": [ "all", "board" ] },
+		"rank": { "type": "string", "default": "" },
+		"columns": { "type": "number", "default": 4 }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ], "spacing": { "margin": true } },
+	"editorScript": "bapo-core-blocks",
+	"render": "file:./render.php"
+}

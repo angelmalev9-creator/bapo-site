@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bapo/posts",
+	"title": "БАПО: Публикации",
+	"category": "bapo",
+	"icon": "megaphone",
+	"description": "Последните публикации от блога — всички или само един вид (новини, обявления, статии…).",
+	"keywords": [ "блог", "новини", "обявления", "статии", "публикации", "събития" ],
+	"textdomain": "bapo-core",
+	"attributes": {
+		"type": { "type": "string", "default": "" },
+		"count": { "type": "number", "default": 3 },
+		"pagination": { "type": "boolean", "default": false }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ], "spacing": { "margin": true } },
+	"editorScript": "bapo-core-blocks",
+	"render": "file:./render.php"
+}
